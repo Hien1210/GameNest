@@ -21,6 +21,7 @@ public final class MailSender {
     private static final String USERNAME;
     private static final String PASSWORD;
     private static final String FROM_NAME;
+    private static final boolean LOG_OTP_ON_FAILURE;
 
     private static final Session SESSION;
 
@@ -39,12 +40,18 @@ public final class MailSender {
         USERNAME = getConfig(props, "mail.username");
         PASSWORD = getConfig(props, "mail.password");
         FROM_NAME = getConfig(props, "mail.from.name");
+        LOG_OTP_ON_FAILURE = Boolean.parseBoolean(getConfig(props, "mail.log.otp.on.failure"));
 
         Properties smtpProps = new Properties();
         smtpProps.put("mail.smtp.auth", "true");
         smtpProps.put("mail.smtp.starttls.enable", "true");
         smtpProps.put("mail.smtp.host", HOST);
         smtpProps.put("mail.smtp.port", PORT);
+        // Without these, an unreachable/blocked SMTP server hangs the request
+        // indefinitely instead of failing (and being logged).
+        smtpProps.put("mail.smtp.connectiontimeout", "10000");
+        smtpProps.put("mail.smtp.timeout", "10000");
+        smtpProps.put("mail.smtp.writetimeout", "10000");
 
         SESSION = Session.getInstance(smtpProps, new jakarta.mail.Authenticator() {
             @Override
@@ -64,6 +71,15 @@ public final class MailSender {
             return envValue;
         }
         return props.getProperty(key);
+    }
+
+    /**
+     * DEV-ONLY switch (mail.log.otp.on.failure / MAIL_LOG_OTP_ON_FAILURE, default false).
+     * When true, an OTP whose email could not be sent is written to the server log
+     * so developers can keep testing while SMTP is broken. Must stay off in production.
+     */
+    public static boolean isLogOtpOnFailureEnabled() {
+        return LOG_OTP_ON_FAILURE;
     }
 
     public static void send(String toEmail, String subject, String htmlBody) throws MessagingException {

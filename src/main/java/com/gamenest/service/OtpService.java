@@ -15,6 +15,8 @@ import java.sql.SQLException;
 import java.time.Duration;
 import java.time.LocalDateTime;
 import java.util.Optional;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public class OtpService {
 
@@ -26,6 +28,8 @@ public class OtpService {
     private static final int DEFAULT_OTP_TTL_MINUTES = 5;
     private static final int DEFAULT_RESEND_COOLDOWN_SECONDS = 60;
     private static final int DEFAULT_MAX_ATTEMPTS = 5;
+
+    private static final Logger LOGGER = Logger.getLogger(OtpService.class.getName());
 
     private static final SecureRandom RANDOM = new SecureRandom();
 
@@ -70,7 +74,21 @@ public class OtpService {
 
         otpDAO.insert(email, purpose, hash, expiresAt);
 
-        MailSender.send(email, emailSubject(purpose), emailBody(purpose, code, otpTtl));
+        LOGGER.log(Level.INFO, "Sending OTP email to <{0}> (purpose={1}) via SMTP...",
+                new Object[]{email, purpose});
+        try {
+            MailSender.send(email, emailSubject(purpose), emailBody(purpose, code, otpTtl));
+            LOGGER.log(Level.INFO, "OTP email sent to <{0}> (purpose={1})", new Object[]{email, purpose});
+        } catch (MessagingException | RuntimeException | LinkageError e) {
+            LOGGER.log(Level.SEVERE, "SMTP failed to send OTP email to <" + email
+                    + "> (purpose=" + purpose + "): " + e.getMessage(), e);
+            if (MailSender.isLogOtpOnFailureEnabled()) {
+                LOGGER.log(Level.WARNING,
+                        "[DEV FALLBACK] OTP for <{0}> (purpose={1}) = {2} (valid {3} min) - email was NOT delivered",
+                        new Object[]{email, purpose, code, otpTtl.toMinutes()});
+            }
+            throw e;
+        }
     }
 
     /**
