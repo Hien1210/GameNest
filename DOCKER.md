@@ -8,8 +8,8 @@ SQL Server vẫn chạy trên Windows; container dùng địa chỉ Tailscale c�
 1. Đảm bảo Tailscale trên Windows và Ubuntu VM đều đang kết nối.
 2. Đảm bảo SQL Server ở IP Tailscale của Windows, cổng `1433`, database `GameNestDB` đã có
    schema, và tài khoản SQL của ứng dụng có quyền cần thiết.
-3. Trên Ubuntu VM, lấy mã nguồn nhánh `Thanhhien` và đặt các file Docker này
-   vào thư mục gốc của dự án (cùng cấp với `pom.xml`).
+3. Trên Ubuntu VM, lấy mã nguồn từ nhánh đã có `Dockerfile` và `compose.yaml`
+   trong thư mục gốc của dự án (cùng cấp với `pom.xml`).
 4. Sao chép `.env.example` thành `.env`, rồi điền IP Tailscale của Windows,
    login và mật khẩu SQL thực.
    `.env` chỉ ở trên VM và không được đưa lên Git.
