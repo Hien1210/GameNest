@@ -1,0 +1,20 @@
+services:
+  gamenest:
+    build: .
+    image: gamenest:local
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      DB_URL: "${DB_URL:?Set DB_URL in .env}"
+      DB_USERNAME: "${DB_USERNAME:?Set DB_USERNAME in .env}"
+      DB_PASSWORD: "${DB_PASSWORD:?Set DB_PASSWORD in .env}"
+      MAIL_SMTP_HOST: "smtp.gmail.com"
+      MAIL_SMTP_PORT: "587"
+      MAIL_FROM_NAME: "GameNest"
+      MAIL_USERNAME: "${MAIL_USERNAME:-}"
+      MAIL_PASSWORD: "${MAIL_PASSWORD:-}"
+      MAIL_LOG_OTP_ON_FAILURE: "false"
+      CLOUDINARY_CLOUD_NAME: "${CLOUDINARY_CLOUD_NAME:-}"
+      CLOUDINARY_API_KEY: "${CLOUDINARY_API_KEY:-}"
+      CLOUDINARY_API_SECRET: "${CLOUDINARY_API_SECRET:-}"

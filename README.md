@@ -93,6 +93,7 @@ Browser → Servlet/Controller → Service → DAO → JDBC → SQL Server
 - [`Database.md`](Database.md) – thiết kế cơ sở dữ liệu chi tiết.
 - [`db/`](db/) – các migration script của SQL Server.
 - [`CLAUDE.md`](CLAUDE.md) – quy tắc kiến trúc và nghiệp vụ của dự án.
+- [`DOCKER.md`](DOCKER.md) – build WAR, chạy Tomcat trong Docker và kết nối SQL Server qua Tailscale.
 
 ---
 
