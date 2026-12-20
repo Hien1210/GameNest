@@ -54,3 +54,7 @@ là `/GameNest/` dưới URL đó. Cổng Docker được giới hạn ở `127.
 - Nếu chưa cấu hình Gmail SMTP, đăng ký/OTP có thể không hoạt động. Nếu chưa
   cấu hình Cloudinary, tải ảnh đại diện có thể không hoạt động.
 - Không dùng tài khoản SQL có quyền `sysadmin` hoặc `db_owner` cho ứng dụng.
+- `db_datawriter` bao gồm quyền `DELETE` trên tất cả bảng người dùng. Theo
+  chính sách dữ liệu của GameNest, tài khoản ứng dụng nên dùng quyền chi tiết
+  `SELECT`, `INSERT`, `UPDATE` và chỉ cấp `DELETE` cho bảng quan hệ nào thật sự
+  cần. Hãy hoàn thiện quyền này trước khi chia sẻ ứng dụng rộng hơn.
