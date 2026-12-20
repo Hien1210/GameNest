@@ -1,0 +1,14 @@
+.git
+.idea
+.vscode
+.smarttomcat
+target
+out
+debug
+*.iml
+*.log
+.env
+*.env
+**/db.properties
+**/mail.properties
+**/cloudinary.properties
